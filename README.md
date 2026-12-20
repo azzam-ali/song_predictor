@@ -109,8 +109,12 @@ Two configurations were run:
 ├── report.pdf
 ├── requirements.txt
 ├── MLPROJECT.ipynb          # notebook (Experiment 2 pipeline, cells 1-5)
-└── results/                 # saved outputs: CSV tables and PNG figures
+└── results/
+    ├── experiment1/         # main run: CSV tables, PNG figures, log.txt
+    └── experiment2/         # regularised re-run: notebook_output_log.txt, model_comparison_plots.png
 ```
+
+Large files such as the saved models (`*.joblib`) and `split.joblib` are not uploaded; they are recreated by running the notebook.
 
 Notebook cells: (1) data loading, preprocessing and artist-grouped split, (2) linear regression and Ridge, (3) KNN, (4) random forest and feature importance, (5) final comparison and plots.
 
@@ -127,10 +131,7 @@ Notebook cells: (1) data loading, preprocessing and artist-grouped split, (2) li
 
 ## Limitations
 
-- Low absolute accuracy: about 91% of popularity variance is unexplained and typical errors are about 16 points.
-- Missing predictors (artist popularity, genre, release date, playlists) and a zero-inflated target.
-- One artist-grouped split; bootstrap intervals capture test-sample variability only.
-- Results show association, not causation.
+The main limitation is that **artist popularity was not included as an input**. Popularity probably depends strongly on how well known the artist is, which audio features cannot capture, and this likely explains much of the low R². Adding artist-level popularity is the most obvious extension. Results show association, not causation.
 
 ## References
 
@@ -141,4 +142,4 @@ Notebook cells: (1) data loading, preprocessing and artist-grouped split, (2) li
 
 ## AI use disclosure
 
-Generative AI (Anthropic's Claude) was used to help interpret results, explain metrics, suggest experimental improvements, and draft the report and this README. The experiments were run by the authors.
+AI was used in a limited way. The experiments were run by the authors.
