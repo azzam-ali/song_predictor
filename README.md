@@ -81,8 +81,8 @@ The columns should include `track_id`, `artists`, `popularity`, `duration_ms`, `
 
 Two configurations were run:
 
-- **Experiment 1 (main, follows the proposal):** all six models, 23 inputs (key one-hot + mode).
-- **Experiment 2 (regularised re-run):** key and mode dropped (10 inputs), tighter random-forest depth limits, wider KNN search, predictions clipped to [0, 100]. This is the code in the notebook.
+- **Experiment 1 (main, follows the proposal):** all six models, 23 inputs (key one-hot + mode). Run locally in VS Code.
+- **Experiment 2 (regularised re-run):** key and mode dropped (10 inputs), tighter random-forest depth limits, wider KNN search, predictions clipped to [0, 100]. This is the code in the notebook, run on Kaggle.
 
 ## Results (test set)
 
